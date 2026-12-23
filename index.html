@@ -1,13 +1,13 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=960" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>หลงเปากลยุทธ์ซิกแซก</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#7a1218">
-    <link rel="icon" type="image/png" sizes="192x192" href="8888.png">
-    <link rel="apple-touch-icon" href="8888.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7a1218">
+  <link rel="icon" type="image/png" sizes="192x192" href="8888.png">
+  <link rel="apple-touch-icon" href="8888.png">
 
   <style>
     :root {
@@ -58,20 +58,22 @@
     }
 
     html, body {
-      min-width: 960px;
+      width: 100%;
       margin: 0;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
     }
 
     body {
-      padding: 20px 16px 124px;
+      padding: 20px 16px calc(116px + env(safe-area-inset-bottom));
       background: var(--bg);
       color: var(--text);
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      width: 920px;
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
     }
 
@@ -80,7 +82,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
@@ -89,6 +91,7 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-icon {
@@ -105,24 +108,27 @@
       box-shadow: 0 3px 10px rgba(200, 16, 46, 0.28);
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .header h1 {
       font-size: 1.24rem;
       margin: 0;
       letter-spacing: -0.01em;
-      white-space: nowrap;
     }
 
     .header p {
       font-size: 0.82rem;
       margin: 2px 0 0;
       color: var(--muted);
-      white-space: nowrap;
+      word-break: break-word;
     }
 
     .btn-row {
       display: flex;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
@@ -200,6 +206,7 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .card-title-group {
@@ -209,6 +216,7 @@
       font-weight: 700;
       font-size: 0.98rem;
       color: var(--accent);
+      min-width: 0;
     }
 
     .step-pill {
@@ -286,6 +294,7 @@
       accent-color: var(--accent);
       cursor: pointer;
       margin: 0;
+      flex-shrink: 0;
     }
 
     .mini-stats {
@@ -311,6 +320,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       margin-top: 2px;
+      word-break: break-word;
     }
 
     .result-grid {
@@ -340,6 +350,7 @@
     .stat .value {
       font-size: 1.12rem;
       font-weight: 800;
+      word-break: break-word;
     }
 
     .pos { color: var(--green); }
@@ -516,16 +527,17 @@
       left: 0;
       right: 0;
       bottom: 0;
-      min-width: 960px;
+      width: 100%;
       background: var(--card);
       border-top: 1px solid var(--border);
       box-shadow: var(--shadow-bar);
-      padding: 10px 16px 12px;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
       z-index: 50;
     }
 
     .sticky-inner {
-      width: 920px;
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -568,7 +580,7 @@
 
     .toast {
       position: fixed;
-      top: 18px;
+      top: calc(18px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
       background: var(--green);
@@ -582,10 +594,143 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 100;
+      white-space: nowrap;
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== Responsive สำหรับมือถือ ===== */
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 12px calc(108px + env(safe-area-inset-bottom));
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .header h1 {
+        font-size: 1.15rem;
+      }
+
+      .header p {
+        font-size: 0.78rem;
+      }
+
+      .btn-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 6px;
+      }
+
+      .btn-row button {
+        padding: 9px 6px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      .cards-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .card-header {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+
+      .field input {
+        font-size: 16px; /* กัน iOS ซูมเวลาแตะกรอก */
+        padding: 10px 10px;
+      }
+
+      .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 10px 12px;
+      }
+
+      .stat .value {
+        font-size: 1.02rem;
+      }
+
+      .history-summary {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .history-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .sticky-bar {
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .sticky-inner {
+        gap: 6px;
+      }
+
+      .sticky-item .s-label {
+        font-size: 0.66rem;
+      }
+
+      .sticky-item .s-val {
+        font-size: 0.94rem;
+      }
+
+      .sticky-item .s-sub {
+        font-size: 0.64rem;
+      }
+
+      .sticky-center {
+        padding: 6px 10px;
+        border-radius: 10px;
+      }
+
+      .sticky-center .s-val {
+        font-size: 1.08rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .grid-2 {
+        gap: 8px;
+      }
+
+      .mini-box .m-val {
+        font-size: 0.85rem;
+      }
+
+      .sticky-item .s-val {
+        font-size: 0.86rem;
+      }
+
+      .sticky-center .s-val {
+        font-size: 0.98rem;
+      }
     }
   </style>
 </head>
@@ -596,7 +741,7 @@
     <div class="header">
       <div class="brand">
         <div class="brand-icon">福</div>
-        <div>
+        <div class="brand-text">
           <h1>หลงเปากลยุทธ์ซิกแซก</h1>
           <p id="subTitle">คำนวณกลยุทธ์ซิกแซก + %GP ถัวเฉลี่ย</p>
         </div>
@@ -626,19 +771,19 @@
           </div>
           <div class="field">
             <label for="htPrice">ราคาขาย / หน่วย (บาท)</label>
-            <input id="htPrice" type="number" step="0.01" placeholder="0" />
+            <input id="htPrice" type="number" step="0.01" inputmode="decimal" placeholder="0" />
           </div>
           <div class="field">
             <label for="htGp">%GP ปกติ (%)</label>
-            <input id="htGp" type="number" step="0.01" placeholder="0" />
+            <input id="htGp" type="number" step="0.01" inputmode="decimal" placeholder="0" />
           </div>
           <div class="field">
             <label for="htGap">ส่วนต่างส่งไปช่อง 2 / หน่วย (บาท)</label>
-            <input id="htGap" type="number" step="0.01" placeholder="0" />
+            <input id="htGap" type="number" step="0.01" inputmode="decimal" placeholder="0" />
           </div>
           <div class="field">
             <label for="htQty">จำนวน (หน่วย)</label>
-            <input id="htQty" type="number" step="1" placeholder="0" />
+            <input id="htQty" type="number" step="1" inputmode="numeric" placeholder="0" />
           </div>
         </div>
 
@@ -684,19 +829,19 @@
           </div>
           <div class="field">
             <label for="totalGap">ส่วนต่างรวมที่ใช้ลด (บาท)</label>
-            <input id="totalGap" type="number" step="0.01" placeholder="0" disabled />
+            <input id="totalGap" type="number" step="0.01" inputmode="decimal" placeholder="0" disabled />
           </div>
           <div class="field">
             <label for="sQty" id="sQtyLabel">จำนวน (หน่วย)</label>
-            <input id="sQty" type="number" step="1" placeholder="0" />
+            <input id="sQty" type="number" step="1" inputmode="numeric" placeholder="0" />
           </div>
           <div class="field">
             <label for="sPrice">ราคาปกติ / หน่วย (บาท)</label>
-            <input id="sPrice" type="number" step="0.01" placeholder="0" />
+            <input id="sPrice" type="number" step="0.01" inputmode="decimal" placeholder="0" />
           </div>
           <div class="field">
             <label for="sGp">%GP ปกติ (%)</label>
-            <input id="sGp" type="number" step="0.01" placeholder="0" />
+            <input id="sGp" type="number" step="0.01" inputmode="decimal" placeholder="0" />
           </div>
         </div>
       </section>
@@ -762,7 +907,7 @@
         <div class="s-sub" id="liveTotalUnits">รวม - หน่วย</div>
       </div>
       <div class="sticky-item sticky-center">
-        <div class="s-label">%GP ถัวเฉลี่ย (Mix Margin)</div>
+        <div class="s-label">%GP ถัวเฉลี่ย (Mix)</div>
         <div class="s-val" id="liveMixGp">-</div>
       </div>
       <div class="sticky-item sticky-right">
