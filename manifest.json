@@ -1,0 +1,20 @@
+{
+  "short_name": "หลงเปาซิกแซก",
+  "name": "หลงเปากลยุทธ์ซิกแซก",
+  "icons": [
+    {
+      "src": "8888.png",
+      "type": "image/jpeg",
+      "sizes": "192x192"
+    },
+    {
+      "src": "8888.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#dbe2e6",
+  "theme_color": "#dbe2e6"
+}
