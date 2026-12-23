@@ -5,12 +5,12 @@
     {
       "src": "8888.png",
       "type": "image/jpeg",
-      "sizes": "1417x1890"
+      "sizes": "192x192"
     },
     {
       "src": "8888.png",
       "type": "image/png",
-      "sizes": "1417x1890"
+      "sizes": "512x512"
     }
   ],
   "start_url": "index.html",
