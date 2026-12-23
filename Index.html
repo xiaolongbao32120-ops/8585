@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หลงเปากลยุทธ์ซิกแซก</title>
+  <style>
+    :root {
+      --bg: #f4f2ef;
+      --card: #ffffff;
+      --text: #262220;
+      --muted: #78706a;
+      --border: #e5e0da;
+      --accent: #6f523f;
+      --accent-hover: #5c4333;
+      --accent-soft: #f2ece6;
+      --china-red: #c8102e;
+      --china-red-dark: #a60d26;
+      --input-bg: #faf9f7;
+      --green: #16794b;
+      --green-bg: #e7f6ee;
+      --red: #c2332a;
+      --red-bg: #fdeceb;
+      --neutral-bg: #ece8e3;
+      --shadow: 0 4px 20px rgba(38, 34, 32, 0.05);
+      --shadow-bar: 0 -6px 24px rgba(38, 34, 32, 0.08);
+    }
+
+    body.dark {
+      --bg: #151413;
+      --card: #1f1d1b;
+      --text: #f3efeb;
+      --muted: #a69d95;
+      --border: #332f2b;
+      --accent: #c8a68d;
+      --accent-hover: #d8ba9f;
+      --accent-soft: #2b2622;
+      --china-red: #d41c38;
+      --china-red-dark: #b3152e;
+      --input-bg: #181615;
+      --green: #4ade80;
+      --green-bg: #143020;
+      --red: #f87171;
+      --red-bg: #3b1c1c;
+      --neutral-bg: #2a2623;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --shadow-bar: 0 -6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 124px;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--china-red), var(--china-red-dark));
+      color: #fff6d6;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(200, 16, 46, 0.28);
+    }
+
+    .header h1 {
+      font-size: 1.24rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      margin: 2px 0 0;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    button.btn-save {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    body.dark button.btn-save {
+      color: #151413;
+    }
+    button.btn-save:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.btn-clear {
+      color: var(--red);
+      border-color: rgba(194, 51, 42, 0.35);
+    }
+    button.btn-clear:hover {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    button.btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .cards-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .cards-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-gap {
+      margin-top: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .step-pill {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 420px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field input:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      background: var(--accent-soft);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .mini-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .mini-box .m-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .mini-box .m-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat.featured {
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .stat .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat .value {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .neutral { color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pos { background: var(--green-bg); color: var(--green); }
+    .badge-neg { background: var(--red-bg); color: var(--red); }
+    .badge-neutral { background: var(--neutral-bg); color: var(--muted); }
+
+    .history-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 18px 10px;
+      background: var(--input-bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .history-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 580px) {
+      .history-summary {
+        flex-direction: column;
+      }
+      .history-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    .history-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .history-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .history-time {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .history-hint {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .history-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .history-lines strong {
+      color: var(--text);
+    }
+
+    .history-lines strong.pos {
+      color: var(--green);
+    }
+
+    .history-lines strong.neg {
+      color: var(--red);
+    }
+
+    .history-total-line {
+      margin-top: 3px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .history-details {
+      display: none;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .history-item.open .history-details {
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .detail-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-row span {
+      color: var(--muted);
+    }
+
+    .detail-row strong {
+      text-align: right;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-bar);
+      padding: 10px 16px 12px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sticky-item .s-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sticky-item .s-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .sticky-item .s-sub {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sticky-center {
+      text-align: center;
+      padding: 6px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .sticky-center .s-val {
+      font-size: 1.25rem;
+    }
+
+    .sticky-right {
+      text-align: right;
+    }
+
+    @media (max-width: 480px) {
+      .sticky-inner {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+      }
+      .sticky-center {
+        padding: 4px 8px;
+      }
+      .sticky-item .s-val {
+        font-size: 0.92rem;
+      }
+      .sticky-center .s-val {
+        font-size: 1rem;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--green);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite">บันทึกเรียบร้อย</div>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">福</div>
+        <div>
+          <h1>หลงเปากลยุทธ์ซิกแซก</h1>
+          <p id="subTitle">คำนวณกลยุทธ์ซิกแซก + %GP ถัวเฉลี่ย</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="darkToggle" type="button">🌙 โหมดมืด</button>
+        <button id="saveBtn" class="btn-save" type="button">บันทึกข้อมูล</button>
+        <button id="clearBtn" class="btn-clear" type="button">เคลียร์ทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="cards-layout">
+      <!-- ช่อง 1: กลุ่มหลัก (ไม่ชาร์จส่วนต่าง เก็บตัวเลขส่งไปช่อง 2) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-pill">1</span>
+            <span id="htTitle">สินค้าหลัก</span>
+          </div>
+          <span class="badge badge-neutral" id="htGpBadge">GP -</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field full-span">
+            <label for="htName">ชื่อสินค้า</label>
+            <input id="htName" type="text" placeholder="เช่น หงส์ทอง" />
+          </div>
+          <div class="field">
+            <label for="htPrice">ราคาขาย / หน่วย (บาท)</label>
+            <input id="htPrice" type="number" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="htGp">%GP ปกติ (%)</label>
+            <input id="htGp" type="number" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="htGap">ส่วนต่างส่งไปช่อง 2 / หน่วย (บาท)</label>
+            <input id="htGap" type="number" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="htQty">จำนวน (หน่วย)</label>
+            <input id="htQty" type="number" step="1" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-box">
+            <div class="m-label">ต้นทุน / หน่วย</div>
+            <div class="m-val" id="htCostOut">-</div>
+          </div>
+          <div class="mini-box">
+            <div class="m-label">ราคาขายหลังหักส่วนต่าง / หน่วย</div>
+            <div class="m-val" id="htNetPriceOut">-</div>
+          </div>
+          <div class="mini-box">
+            <div class="m-label">ส่วนต่างรวมที่ส่งไปช่อง 2</div>
+            <div class="m-val" id="htGapTotalOut">-</div>
+          </div>
+          <div class="mini-box">
+            <div class="m-label">ยอดขายรวม (เต็มจำนวน)</div>
+            <div class="m-val" id="htRevOut">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ช่อง 2: กลุ่มรอง (รับส่วนต่างจากช่อง 1 มาชาร์จลดราคาที่นี่) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-pill">2</span>
+            <span id="sTitle">สินค้ารอง (รับส่วนลด)</span>
+          </div>
+          <span class="badge badge-neutral" id="sBadge">รอข้อมูล</span>
+        </div>
+
+        <label class="toggle-row" for="autoSync">
+          <input id="autoSync" type="checkbox" checked />
+          <span>ดึงยอดส่วนต่างรวมจากช่อง 1 มาชาร์จอัตโนมัติ</span>
+        </label>
+
+        <div class="grid-2">
+          <div class="field full-span">
+            <label for="sName">ชื่อสินค้า</label>
+            <input id="sName" type="text" placeholder="เช่น S99" />
+          </div>
+          <div class="field">
+            <label for="totalGap">ส่วนต่างรวมที่ใช้ลด (บาท)</label>
+            <input id="totalGap" type="number" step="0.01" placeholder="0" disabled />
+          </div>
+          <div class="field">
+            <label for="sQty" id="sQtyLabel">จำนวน (หน่วย)</label>
+            <input id="sQty" type="number" step="1" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="sPrice">ราคาปกติ / หน่วย (บาท)</label>
+            <input id="sPrice" type="number" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="sGp">%GP ปกติ (%)</label>
+            <input id="sGp" type="number" step="0.01" placeholder="0" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- สรุปผลลัพธ์ฝั่งสินค้ารอง -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span id="sResTitle">สรุปผลลัพธ์ช่อง 2 หลังหักส่วนลด</span>
+        </div>
+        <span class="badge badge-neutral" id="sResBadge">รอข้อมูล</span>
+      </div>
+      <div class="result-grid">
+        <div class="stat">
+          <div class="label">ส่วนลดเฉลี่ย / หน่วย</div>
+          <div class="value" id="resDiscount">-</div>
+        </div>
+        <div class="stat featured">
+          <div class="label">ราคาขายใหม่ / หน่วย</div>
+          <div class="value" id="resNewPrice">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">ต้นทุน / หน่วย</div>
+          <div class="value" id="resSCost">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">กำไร / หน่วย</div>
+          <div class="value" id="resSProfit">-</div>
+        </div>
+        <div class="stat">
+          <div class="label" id="resSGpLabel">%GP คงเหลือ</div>
+          <div class="value" id="resSGp">-</div>
+        </div>
+        <div class="stat">
+          <div class="label" id="resSTotalProfitLabel">กำไรรวมช่อง 2</div>
+          <div class="value" id="resSTotalProfit">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ประวัติการบันทึก -->
+    <section class="card section-gap">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span>ประวัติการบันทึก</span>
+          <span class="badge badge-neutral" id="historyCount">0 รายการ</span>
+        </div>
+        <button id="clearHistoryBtn" class="btn-clear btn-sm" type="button">ล้างประวัติ</button>
+      </div>
+      <div id="historyContainer">
+        <div class="history-empty">ยังไม่มีประวัติ กดปุ่ม "บันทึกข้อมูล" เพื่อเก็บรายการไว้ดูย้อนหลัง</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- แถบ Mix Margin รันสดติดด้านล่าง -->
+  <div class="sticky-bar" aria-live="polite">
+    <div class="sticky-inner">
+      <div class="sticky-item">
+        <div class="s-label">ยอดขายรวม (1+2)</div>
+        <div class="s-val" id="liveTotalRev">-</div>
+        <div class="s-sub" id="liveTotalUnits">รวม - หน่วย</div>
+      </div>
+      <div class="sticky-item sticky-center">
+        <div class="s-label">%GP ถัวเฉลี่ย (Mix Margin)</div>
+        <div class="s-val" id="liveMixGp">-</div>
+      </div>
+      <div class="sticky-item sticky-right">
+        <div class="s-label">กำไรสุทธิรวม</div>
+        <div class="s-val" id="liveMixProfit">-</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "longpao_zigzag_mixmargin_v14";
+    const HISTORY_KEY = "longpao_zigzag_history_v1";
+    const DARK_KEY = "longpao_zigzag_dark";
+    const EMPTY = {
+      htName: "",
+      htPrice: "",
+      htGp: "",
+      htGap: "",
+      htQty: "",
+      autoSync: true,
+      totalGap: "",
+      sName: "",
+      sPrice: "",
+      sGp: "",
+      sQty: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n, dec = 2) => Number(n || 0).toLocaleString("th-TH", {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+    const fmtQty = (n) => Number(n || 0).toLocaleString("th-TH", {
+      maximumFractionDigits: 2
+    });
+    const showRaw = (v, suffix = "") => (v !== undefined && v !== null && String(v).trim() !== "")
+      ? `${escapeHtml(v)}${suffix}`
+      : "-";
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFormState() {
+      return {
+        htName: $("htName").value,
+        htPrice: $("htPrice").value,
+        htGp: $("htGp").value,
+        htGap: $("htGap").value,
+        htQty: $("htQty").value,
+        autoSync: $("autoSync").checked,
+        totalGap: $("totalGap").value,
+        sName: $("sName").value,
+        sPrice: $("sPrice").value,
+        sGp: $("sGp").value,
+        sQty: $("sQty").value
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormState())); } catch (e) {}
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(list) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    const openHistoryIds = new Set();
+
+    function renderHistory() {
+      const list = loadHistory();
+      $("historyCount").textContent = `${list.length} รายการ`;
+      const container = $("historyContainer");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="history-empty">ยังไม่มีประวัติ กดปุ่ม "บันทึกข้อมูล" เพื่อเก็บรายการไว้ดูย้อนหลัง</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="history-list">${list.map((item) => {
+        const st = item.state || {};
+        const sm = item.summary || {};
+
+        const htNameDisp = (st.htName || "").trim() || "สินค้าหลัก";
+        const sNameDisp = (st.sName || "").trim() || "สินค้ารอง";
+
+        const htPriceVal = parseFloat(st.htPrice) || 0;
+        const htGpVal = parseFloat(st.htGp) || 0;
+        const htGapVal = parseFloat(st.htGap) || 0;
+        const htQtyVal = parseFloat(st.htQty) || 0;
+        const htCostUnit = htPriceVal * (1 - htGpVal / 100);
+        const htTotalGapVal = htGapVal * htQtyVal;
+        const htTotalRevVal = htPriceVal * htQtyVal;
+
+        const sPriceVal = parseFloat(st.sPrice) || 0;
+        const sGpVal = parseFloat(st.sGp) || 0;
+        const sQtyVal = parseFloat(st.sQty) || 0;
+        const totalGapUsed = parseFloat(st.totalGap) || 0;
+        const sDiscountUnit = sQtyVal > 0 ? totalGapUsed / sQtyVal : 0;
+        const sCostUnit = sPriceVal * (1 - sGpVal / 100);
+        const sNewPriceVal = Number(sm.sNewPrice !== undefined ? sm.sNewPrice : (sPriceVal - sDiscountUnit));
+        const sTotalRevVal = sNewPriceVal * sQtyVal;
+        const sProfitUnit = sNewPriceVal - sCostUnit;
+        const sNewGp = sNewPriceVal !== 0 ? (sProfitUnit / sNewPriceVal) * 100 : 0;
+
+        const totalUnitsVal = htQtyVal + sQtyVal;
+        const gpVal = Number(sm.mixGp || 0);
+        const profitVal = Number(sm.totalProfit || 0);
+        const badgeCls = gpVal < 0 ? "badge-neg" : "badge-pos";
+        const profitCls = profitVal < 0 ? "neg" : "pos";
+        const isOpen = openHistoryIds.has(item.id);
+
+        return `
+          <div class="history-item ${isOpen ? "open" : ""}" data-card-id="${escapeHtml(item.id)}">
+            <div class="history-summary" data-action="toggle" data-id="${escapeHtml(item.id)}">
+              <div class="history-main">
+                <div class="history-top">
+                  <span class="history-title">${escapeHtml(item.label)}</span>
+                  <span class="badge ${badgeCls}">Mix GP ${fmt(gpVal)}%</span>
+                  <span class="history-time">${escapeHtml(item.savedAt)}</span>
+                  <span class="history-hint">${isOpen ? "▲ ซ่อนรายละเอียด" : "▼ กดดูข้อมูลทั้งหมด"}</span>
+                </div>
+                <div class="history-lines">
+                  <div>
+                    <strong>ช่อง 1:</strong> ${escapeHtml(htNameDisp)} · ขาย <strong>${fmt(htPriceVal)}</strong> × <strong>${fmtQty(htQtyVal)}</strong> = <strong>${fmt(htTotalRevVal)} บ.</strong>
+                    <em>(ราคาหลังหักส่วนต่าง ${fmt(sm.htNetPrice)} บ./หน่วย)</em>
+                  </div>
+                  <div>
+                    <strong>ช่อง 2:</strong> ${escapeHtml(sNameDisp)} · ขายใหม่ <strong>${fmt(sNewPriceVal)}</strong> × <strong>${fmtQty(sQtyVal)}</strong> = <strong>${fmt(sTotalRevVal)} บ.</strong>
+                  </div>
+                  <div class="history-total-line">
+                    ยอดขายรวม (1+2): <strong>${fmt(sm.totalRev)} บ.</strong> (รวม ${fmtQty(totalUnitsVal)} หน่วย) ·
+                    กำไรสุทธิ: <strong class="${profitCls}">${fmt(profitVal)} บ.</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="history-actions">
+                <button type="button" class="btn-sm" data-action="load" data-id="${escapeHtml(item.id)}">โหลด</button>
+                <button type="button" class="btn-sm btn-clear" data-action="delete" data-id="${escapeHtml(item.id)}">ลบ</button>
+              </div>
+            </div>
+
+            <div class="history-details">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>ช่อง 1: ${escapeHtml(htNameDisp)}</h4>
+                  <div class="detail-row"><span>ชื่อสินค้า</span><strong>${showRaw(st.htName)}</strong></div>
+                  <div class="detail-row"><span>ราคาขาย / หน่วย</span><strong>${showRaw(st.htPrice, " บ.")}</strong></div>
+                  <div class="detail-row"><span>%GP ปกติ</span><strong>${showRaw(st.htGp, "%")}</strong></div>
+                  <div class="detail-row"><span>ต้นทุน / หน่วย</span><strong>${fmt(htCostUnit)} บ.</strong></div>
+                  <div class="detail-row"><span>ส่วนต่างส่งไปช่อง 2 / หน่วย</span><strong>${showRaw(st.htGap, " บ.")}</strong></div>
+                  <div class="detail-row"><span>จำนวน</span><strong>${showRaw(st.htQty, " หน่วย")}</strong></div>
+                  <div class="detail-row"><span>ส่วนต่างรวมที่ส่งไปช่อง 2</span><strong>${fmt(htTotalGapVal)} บ.</strong></div>
+                  <div class="detail-row"><span>ราคาขายหลังหักส่วนต่าง / หน่วย</span><strong>${fmt(sm.htNetPrice)} บ.</strong></div>
+                  <div class="detail-row"><span>ยอดขายรวม (ราคาขาย × จำนวน)</span><strong>${fmt(htTotalRevVal)} บ.</strong></div>
+                </div>
+
+                <div class="detail-box">
+                  <h4>ช่อง 2: ${escapeHtml(sNameDisp)}</h4>
+                  <div class="detail-row"><span>ชื่อสินค้า</span><strong>${showRaw(st.sName)}</strong></div>
+                  <div class="detail-row"><span>ดึงยอดจากช่อง 1 อัตโนมัติ</span><strong>${st.autoSync ? "เปิด" : "ปิด (กรอกเอง)"}</strong></div>
+                  <div class="detail-row"><span>ส่วนต่างรวมที่ใช้ลด</span><strong>${showRaw(st.totalGap, " บ.")}</strong></div>
+                  <div class="detail-row"><span>จำนวน</span><strong>${showRaw(st.sQty, " หน่วย")}</strong></div>
+                  <div class="detail-row"><span>ราคาปกติ / หน่วย</span><strong>${showRaw(st.sPrice, " บ.")}</strong></div>
+                  <div class="detail-row"><span>%GP ปกติ</span><strong>${showRaw(st.sGp, "%")}</strong></div>
+                  <div class="detail-row"><span>ส่วนลดเฉลี่ย / หน่วย</span><strong>${fmt(sDiscountUnit)} บ.</strong></div>
+                  <div class="detail-row"><span>ราคาขายใหม่ / หน่วย</span><strong>${fmt(sNewPriceVal)} บ.</strong></div>
+                  <div class="detail-row"><span>ยอดขายรวมช่อง 2</span><strong>${fmt(sTotalRevVal)} บ.</strong></div>
+                  <div class="detail-row"><span>กำไร / หน่วย (%GP คงเหลือ)</span><strong class="${sProfitUnit < 0 ? "neg" : "pos"}">${fmt(sProfitUnit)} บ. (${fmt(sNewGp)}%)</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function applyState(s) {
+      $("htName").value = s.htName ?? "";
+      $("htPrice").value = s.htPrice ?? "";
+      $("htGp").value = s.htGp ?? "";
+      $("htGap").value = s.htGap ?? "";
+      $("htQty").value = s.htQty ?? "";
+      $("autoSync").checked = s.autoSync !== undefined ? Boolean(s.autoSync) : true;
+      $("totalGap").value = s.totalGap ?? "";
+      $("sName").value = s.sName ?? "";
+      $("sPrice").value = s.sPrice ?? "";
+      $("sGp").value = s.sGp ?? "";
+      $("sQty").value = s.sQty ?? "";
+    }
+
+    function loadTheme() {
+      try {
+        const isDark = localStorage.getItem(DARK_KEY) === "1";
+        document.body.classList.toggle("dark", isDark);
+        $("darkToggle").textContent = isDark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      } catch (e) {}
+    }
+
+    function loadState() {
+      loadTheme();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          applyState(EMPTY);
+        } else {
+          applyState({ ...EMPTY, ...JSON.parse(raw) });
+        }
+      } catch (e) {
+        applyState(EMPTY);
+      }
+    }
+
+    function setSignClass(el, val, isEmpty = false) {
+      el.classList.remove("pos", "neg", "neutral");
+      if (isEmpty) {
+        el.classList.add("neutral");
+      } else {
+        el.classList.add(val < 0 ? "neg" : "pos");
+      }
+    }
+
+    let lastComputed = null;
+
+    function calc(shouldSave = true) {
+      const hasHtName = Boolean(($("htName").value || "").trim());
+      const hasSName = Boolean(($("sName").value || "").trim());
+      const htName = hasHtName ? $("htName").value.trim() : "สินค้าหลัก";
+      const sName = hasSName ? $("sName").value.trim() : "สินค้ารอง";
+
+      $("subTitle").textContent = (hasHtName || hasSName)
+        ? `กลยุทธ์ซิกแซก: ${htName} → ${sName}`
+        : "คำนวณกลยุทธ์ซิกแซก + %GP ถัวเฉลี่ย";
+      $("htTitle").textContent = htName;
+      $("sTitle").textContent = hasSName ? sName : "สินค้ารอง (รับส่วนลด)";
+      $("sQtyLabel").textContent = hasSName ? `จำนวน ${sName} (หน่วย)` : "จำนวน (หน่วย)";
+      $("sResTitle").textContent = hasSName ? `สรุปผลลัพธ์ ${sName} หลังหักส่วนลด` : "สรุปผลลัพธ์ช่อง 2 หลังหักส่วนลด";
+      $("resSGpLabel").textContent = hasSName ? `%GP คงเหลือ (${sName})` : "%GP คงเหลือ";
+      $("resSTotalProfitLabel").textContent = hasSName ? `กำไรรวม (${sName})` : "กำไรรวมช่อง 2";
+
+      const htPrice = parseFloat($("htPrice").value) || 0;
+      const htGp = parseFloat($("htGp").value) || 0;
+      const htGap = parseFloat($("htGap").value) || 0;
+      const htQty = parseFloat($("htQty").value) || 0;
+
+      const sPrice = parseFloat($("sPrice").value) || 0;
+      const sGp = parseFloat($("sGp").value) || 0;
+      const sQty = parseFloat($("sQty").value) || 0;
+
+      const htEmpty = !$("htPrice").value && !$("htGp").value && !$("htGap").value && !$("htQty").value;
+      const sEmpty = !$("sPrice").value && !$("sGp").value && !$("sQty").value;
+
+      // ช่อง 1: แสดงราคาขาย ยอดขาย และกำไรเต็มจำนวน (ไม่ชาร์จส่วนต่างในช่อง 1)
+      const htCostPerUnit = htPrice * (1 - htGp / 100);
+      const htProfitPerUnit = htPrice - htCostPerUnit;
+      const htTotalGap = htGap * htQty;
+      const htTotalRev = htPrice * htQty;
+      const htNetPrice = htPrice - htGap;
+      const htTotalProfit = htProfitPerUnit * htQty;
+      const htGpActual = htPrice !== 0 ? (htProfitPerUnit / htPrice) * 100 : 0;
+
+      $("htCostOut").textContent = htEmpty ? "-" : `${fmt(htCostPerUnit)} บ.`;
+      $("htNetPriceOut").textContent = htEmpty ? "-" : `${fmt(htNetPrice)} บ.`;
+      $("htGapTotalOut").textContent = htEmpty ? "-" : `${fmt(htTotalGap)} บ.`;
+      $("htRevOut").textContent = htEmpty ? "-" : `${fmt(htTotalRev)} บ.`;
+
+      const htGpBadge = $("htGpBadge");
+      if (htEmpty) {
+        htGpBadge.textContent = "GP -";
+        htGpBadge.className = "badge badge-neutral";
+      } else {
+        htGpBadge.textContent = `GP ${fmt(htGpActual)}%`;
+        htGpBadge.className = htGpActual < 0 ? "badge badge-neg" : "badge badge-pos";
+      }
+
+      // ส่งยอดส่วนต่างรวมจากช่อง 1 ไปชาร์จที่ช่อง 2
+      const autoSync = $("autoSync").checked;
+      $("totalGap").disabled = autoSync;
+      if (autoSync) {
+        $("totalGap").value = (!htEmpty && (htQty !== 0 || htGap !== 0)) ? htTotalGap.toFixed(2) : "";
+      }
+      const totalGap = parseFloat($("totalGap").value) || 0;
+
+      // ช่อง 2: ชาร์จส่วนต่างทั้งหมดมาลดราคาสินค้าช่อง 2
+      const sCostPerUnit = sPrice * (1 - sGp / 100);
+      const discountPerUnit = sQty > 0 ? totalGap / sQty : 0;
+      const sNewPrice = (sPrice !== 0 || discountPerUnit !== 0) ? sPrice - discountPerUnit : 0;
+      const sProfitPerUnit = (sQty !== 0 || sPrice !== 0) ? sNewPrice - sCostPerUnit : 0;
+      const sNewGp = sNewPrice !== 0 ? (sProfitPerUnit / sNewPrice) * 100 : 0;
+      const sTotalRev = sNewPrice * sQty;
+      const sTotalProfit = sProfitPerUnit * sQty;
+
+      const sNoData = sEmpty && totalGap === 0;
+      $("resDiscount").textContent = sNoData ? "-" : `${fmt(discountPerUnit)} บ.`;
+      $("resNewPrice").textContent = sNoData ? "-" : `${fmt(sNewPrice)} บ.`;
+      $("resSCost").textContent = sNoData ? "-" : `${fmt(sCostPerUnit)} บ.`;
+
+      $("resSProfit").textContent = sNoData ? "-" : `${fmt(sProfitPerUnit)} บ.`;
+      setSignClass($("resSProfit"), sProfitPerUnit, sNoData);
+
+      $("resSGp").textContent = sNoData ? "-" : `${fmt(sNewGp)}%`;
+      setSignClass($("resSGp"), sNewGp, sNoData);
+
+      $("resSTotalProfit").textContent = sNoData ? "-" : `${fmt(sTotalProfit)} บ.`;
+      setSignClass($("resSTotalProfit"), sTotalProfit, sNoData);
+
+      const badgeText = sNoData ? "รอข้อมูล" : (sProfitPerUnit < 0 ? "ขาดทุน" : "มีกำไร");
+      const badgeCls = sNoData ? "badge badge-neutral" : (sProfitPerUnit < 0 ? "badge badge-neg" : "badge badge-pos");
+      $("sBadge").textContent = badgeText;
+      $("sBadge").className = badgeCls;
+      $("sResBadge").textContent = badgeText;
+      $("sResBadge").className = badgeCls;
+
+      // แถบ Mix Margin ด้านล่าง
+      const totalRev = htTotalRev + sTotalRev;
+      const totalProfit = htTotalProfit + sTotalProfit;
+      const totalUnits = htQty + sQty;
+      const mixGp = totalRev !== 0 ? (totalProfit / totalRev) * 100 : 0;
+      const mixEmpty = htEmpty && sEmpty && totalGap === 0;
+
+      $("liveTotalRev").textContent = mixEmpty ? "-" : `${fmt(totalRev)} บ.`;
+      $("liveTotalUnits").textContent = mixEmpty ? "รวม - หน่วย" : `รวม ${fmtQty(totalUnits)} หน่วย`;
+      $("liveMixGp").textContent = mixEmpty ? "-" : `${fmt(mixGp)}%`;
+      setSignClass($("liveMixGp"), mixGp, mixEmpty);
+      $("liveMixProfit").textContent = mixEmpty ? "-" : `${fmt(totalProfit)} บ.`;
+      setSignClass($("liveMixProfit"), totalProfit, mixEmpty);
+
+      lastComputed = {
+        label: `${htName} → ${sName}`,
+        htNetPrice,
+        sNewPrice,
+        totalRev,
+        totalProfit,
+        mixGp,
+        mixEmpty
+      };
+
+      if (shouldSave) saveState();
+    }
+
+    document.querySelectorAll("input").forEach((el) => {
+      el.addEventListener("input", () => calc(true));
+      el.addEventListener("change", () => calc(true));
+    });
+
+    $("darkToggle").addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      $("darkToggle").textContent = isDark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      try { localStorage.setItem(DARK_KEY, isDark ? "1" : "0"); } catch (e) {}
+    });
+
+    $("saveBtn").addEventListener("click", () => {
+      saveState();
+      if (!lastComputed || lastComputed.mixEmpty) {
+        showToast("กรุณากรอกข้อมูลก่อนบันทึก");
+        return;
+      }
+      const list = loadHistory();
+      const now = new Date();
+      const savedAt = now.toLocaleString("th-TH", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      list.unshift({
+        id: String(Date.now()),
+        savedAt,
+        label: lastComputed.label,
+        state: getFormState(),
+        summary: {
+          htNetPrice: lastComputed.htNetPrice,
+          sNewPrice: lastComputed.sNewPrice,
+          totalRev: lastComputed.totalRev,
+          totalProfit: lastComputed.totalProfit,
+          mixGp: lastComputed.mixGp
+        }
+      });
+      saveHistory(list);
+      renderHistory();
+      showToast("บันทึกข้อมูลเรียบร้อย");
+    });
+
+    $("clearBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      applyState(EMPTY);
+      calc(false);
+      showToast("เคลียร์ข้อมูลทั้งหมดแล้ว");
+    });
+
+    $("clearHistoryBtn").addEventListener("click", () => {
+      const list = loadHistory();
+      if (!list.length) return;
+      openHistoryIds.clear();
+      saveHistory([]);
+      renderHistory();
+      showToast("ล้างประวัติทั้งหมดแล้ว");
+    });
+
+    $("historyContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (btn) {
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        const list = loadHistory();
+
+        if (action === "load") {
+          const found = list.find((item) => item.id === id);
+          if (!found) return;
+          applyState({ ...EMPTY, ...found.state });
+          calc(true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("โหลดข้อมูลกลับมาแล้ว");
+        } else if (action === "delete") {
+          openHistoryIds.delete(id);
+          const updated = list.filter((item) => item.id !== id);
+          saveHistory(updated);
+          renderHistory();
+          showToast("ลบรายการแล้ว");
+        }
+        return;
+      }
+
+      const summaryEl = e.target.closest(".history-summary[data-action='toggle']");
+      if (!summaryEl) return;
+      const id = summaryEl.getAttribute("data-id");
+      if (openHistoryIds.has(id)) {
+        openHistoryIds.delete(id);
+      } else {
+        openHistoryIds.add(id);
+      }
+      renderHistory();
+    });
+
+    loadState();
+    calc(false);
+    renderHistory();
+  </script>
+</body>
+</html>
